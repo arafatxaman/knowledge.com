@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowledge Booster</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
+        color: #fff;
+        scroll-behavior: smooth;
+        transition: background 0.5s, color 0.5s;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 220px;
+        height: 100%;
+        background: #0072ff;
+        padding-top: 50px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        z-index: 1000;
+    }
+
+    .sidebar button {
+        background: transparent;
+        border: none;
+        color: white;
+        padding: 12px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        text-align: left;
+        transition: 0.3s;
+        border-radius: 8px;
+    }
+
+    .sidebar button:hover {
+        background: #00c6ff;
+        color: #000;
+        transform: scale(1.05);
+    }
+
+    /* Content */
+    .content {
+        margin-left: 240px;
+        padding: 20px 40px;
+    }
+
+    /* Hero Section */
+    .hero {
+        background: url('https://images.unsplash.com/photo-1604079625223-6e3dcbfdd3f5?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+        height: 300px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border-radius: 15px;
+        margin-bottom: 40px;
+        color: #fff;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+        background: rgba(0,0,0,0.4);
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .tab-content {
+        display: none;
+        margin-bottom: 50px;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease;
+    }
+
+    .tab-content.active {
+        display: block;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    iframe {
+        width: 100%;
+        height: 300px;
+        max-width: 600px;
+        border-radius: 10px;
+        margin: 10px;
+        border: none;
+    }
+
+    /* Video gallery */
+    .video-grid {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    a {
+        color: #00ffea;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+
+    footer {
+        text-align: center;
+        font-size: 18px;
+        padding: 20px;
+    }
+
+    .contact-btn {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: #00c6ff;
+        color: #000;
+        border: none;
+        padding: 15px 20px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+        z-index: 1000;
+    }
+
+    .contact-btn:hover {
+        background: #0072ff;
+        color: #fff;
+        transform: scale(1.1);
+    }
+
+    /* Dark Mode */
+    body.dark {
+        background: #121212;
+        color: #fff;
+    }
+
+    body.dark .sidebar {
+        background: #333;
+    }
+
+    body.dark .sidebar button:hover {
+        background: #00c6ff;
+        color: #000;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .content { margin-left: 200px; padding: 20px; }
+        iframe { height: 200px; }
+    }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <button onclick="openTab('home')">Home</button>
+    <button onclick="openTab('videos')">Videos</button>
+    <button onclick="openTab('know')">Know</button>
+    <button onclick="openTab('forms')">Forms</button>
+    <button onclick="openTab('fun')">Fun</button>
+    <button onclick="toggleDarkMode()">Toggle Dark Mode</button>
+</div>
+
+<div class="content">
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Welcome to Knowledge Booster</h1>
+    </div>
+
+    <!-- Home Tab -->
+    <div id="home" class="tab-content active">
+        <h2>Home Page</h2>
+        <p>Explore videos, educational resources, forms, and fun content!</p>
+    </div>
+
+    <!-- Videos Tab -->
+    <div id="videos" class="tab-content">
+        <h2>Videos Gallery</h2>
+        <div class="video-grid">
+            <iframe src="https://www.youtube.com/embed/R-6DorkdP28?si=GsoHhkMVpVM7m678" allowfullscreen></iframe>
+            <iframe src="https://www.youtube.com/embed/nIHyr_fp_yI?si=P89pZDj8fz6pSpj_" allowfullscreen></iframe>
+            <!-- আরও ভিডিও embed করতে চাইলে copy paste করে এখানে বসাও -->
+        </div>
+    </div>
+
+    <!-- Know Tab -->
+    <div id="know" class="tab-content">
+        <h2>Educational Resources</h2>
+        <p>Visit amazing learning sites: <a href="https://www.khanacademy.org/" target="_blank">Khan Academy</a></p>
+    </div>
+
+    <!-- Forms Tab -->
+    <div id="forms" class="tab-content">
+        <h2>Student Registration Form</h2>
+        <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfDUMMYFORMID/viewform?embedded=true"></iframe>
+    </div>
+
+    <!-- Fun Tab -->
+    <div id="fun" class="tab-content">
+        <h2>Fun Video</h2>
+        <iframe src="https://www.youtube.com/embed/nIHyr_fp_yI?si=P89pZDj8fz6pSpj_" allowfullscreen></iframe>
+    </div>
+
+    <footer>
+        Knowledge Booster &copy; 2026
+    </footer>
+</div>
+
+<!-- Floating Contact Button -->
+<button class="contact-btn" onclick="window.open('https://www.facebook.com/share/17BkkLH1ke/', '_blank')">Contact Me</button>
+
+<script>
+    function openTab(tabName) {
+        const tabs = document.querySelectorAll('.tab-content');
+        tabs.forEach(tab => tab.classList.remove('active'));
+        document.getElementById(tabName).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleDarkMode() {
+        document.body.classList.toggle('dark');
+    }
+</script>
+
+</body>
+</html>
